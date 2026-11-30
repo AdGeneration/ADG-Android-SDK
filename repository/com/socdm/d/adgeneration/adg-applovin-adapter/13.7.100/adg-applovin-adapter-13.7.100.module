@@ -1,0 +1,83 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.socdm.d.adgeneration",
+    "module": "adg-applovin-adapter",
+    "version": "13.7.100",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "adg-applovin-adapter-13.7.100.aar",
+          "url": "adg-applovin-adapter-13.7.100.aar",
+          "size": 44586,
+          "sha512": "f723f21dca6d3d521f78236aebe2abe4c1e90ca27094272107d47506f4317f94a3c6840b790d8a3554cc93accbb53810bc93875c87ff87a345c18c4981fbd1d5",
+          "sha256": "0565892573f4d86386bb3471c444ed4f821d148dbd1cdb7f12993117f31cef4f",
+          "sha1": "b990844beac5ea27a526b0eac0599f875338f3a5",
+          "md5": "ca94248b131cec5167a583589fa6fa27"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.applovin",
+          "module": "applovin-sdk",
+          "version": {
+            "requires": "13.7.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "adg-applovin-adapter-13.7.100.aar",
+          "url": "adg-applovin-adapter-13.7.100.aar",
+          "size": 44586,
+          "sha512": "f723f21dca6d3d521f78236aebe2abe4c1e90ca27094272107d47506f4317f94a3c6840b790d8a3554cc93accbb53810bc93875c87ff87a345c18c4981fbd1d5",
+          "sha256": "0565892573f4d86386bb3471c444ed4f821d148dbd1cdb7f12993117f31cef4f",
+          "sha1": "b990844beac5ea27a526b0eac0599f875338f3a5",
+          "md5": "ca94248b131cec5167a583589fa6fa27"
+        }
+      ]
+    }
+  ]
+}
