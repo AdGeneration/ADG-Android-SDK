@@ -1,0 +1,90 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.socdm.d.adgeneration",
+    "module": "adg",
+    "version": "2.46.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "adg-2.46.0.aar",
+          "url": "adg-2.46.0.aar",
+          "size": 2194620,
+          "sha512": "3ccdd5e955b5fe3dcfa9465111f959b39b9e62f80418da00bfc38874b4dc9d75d4b27ef3d5cbbc3eed5067cc2155be35efc79584a47cbd123cb4c8b8eb343a0f",
+          "sha256": "c49adbb4a41fc6f92b264f8d10c9d108d2f1335a1e76a437133750171387c62e",
+          "sha1": "c56f08c3b19148b107ca5af4c3e39757fc0e4284",
+          "md5": "1fa41f9f43d3695f806f33f995a81786"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.7.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.7.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "adg-2.46.0.aar",
+          "url": "adg-2.46.0.aar",
+          "size": 2194620,
+          "sha512": "3ccdd5e955b5fe3dcfa9465111f959b39b9e62f80418da00bfc38874b4dc9d75d4b27ef3d5cbbc3eed5067cc2155be35efc79584a47cbd123cb4c8b8eb343a0f",
+          "sha256": "c49adbb4a41fc6f92b264f8d10c9d108d2f1335a1e76a437133750171387c62e",
+          "sha1": "c56f08c3b19148b107ca5af4c3e39757fc0e4284",
+          "md5": "1fa41f9f43d3695f806f33f995a81786"
+        }
+      ]
+    }
+  ]
+}
