@@ -5,7 +5,8 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
-import android.os.AsyncTask;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -23,8 +24,23 @@ import com.socdm.d.adgeneration.nativead.ADGNativeAd;
 import jp.supership.nativeads.R;
 
 import java.net.URL;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 public class ADGNativeAdView extends RelativeLayout {
+
+    // スレッドを共有し、未使用が続けば自動終了する。1 スレッドなので同一 ImageView への適用順は投入順になる
+    private static final ExecutorService DOWNLOAD_EXECUTOR = createDownloadExecutor();
+    private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
+
+    private static ExecutorService createDownloadExecutor() {
+        ThreadPoolExecutor executor =
+                new ThreadPoolExecutor(1, 1, 30, TimeUnit.SECONDS, new LinkedBlockingQueue<>());
+        executor.allowCoreThreadTimeOut(true);
+        return executor;
+    }
 
     private RelativeLayout mContainer;
     private ImageView mIconImageView;
@@ -129,28 +145,29 @@ public class ADGNativeAdView extends RelativeLayout {
     }
 
     /** 画像をロードします(方法については任意で行ってください) */
-    private class DownloadImageAsync extends AsyncTask<String, Void, Bitmap> {
+    private class DownloadImageAsync {
         private ImageView imageView;
 
         public DownloadImageAsync(ImageView imageView) {
             this.imageView = imageView;
         }
 
-        @Override
-        protected Bitmap doInBackground(String... params) {
+        public void execute(String imageUrl) {
+            DOWNLOAD_EXECUTOR.execute(
+                    () -> {
+                        Bitmap bitmap = download(imageUrl);
+                        MAIN_HANDLER.post(() -> imageView.setImageBitmap(bitmap));
+                    });
+        }
+
+        private Bitmap download(String imageUrl) {
             try {
-                String imageUrl = params[0];
                 return BitmapFactory.decodeStream(new URL(imageUrl).openStream());
             } catch (Exception e) {
                 Log.e("Error", e.getMessage());
                 e.printStackTrace();
             }
             return null;
-        }
-
-        @Override
-        protected void onPostExecute(Bitmap bitmap) {
-            this.imageView.setImageBitmap(bitmap);
         }
     }
 }

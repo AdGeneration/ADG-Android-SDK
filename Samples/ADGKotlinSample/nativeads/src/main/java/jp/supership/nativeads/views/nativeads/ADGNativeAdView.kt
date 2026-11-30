@@ -5,8 +5,9 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import android.os.AsyncTask
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.util.AttributeSet
 import android.util.Log
 import android.view.LayoutInflater
@@ -20,8 +21,21 @@ import com.socdm.d.adgeneration.nativead.ADGMediaView
 import com.socdm.d.adgeneration.nativead.ADGNativeAd
 import jp.supership.nativeads.R
 import java.net.URL
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
 
 class ADGNativeAdView : RelativeLayout {
+
+    companion object {
+        // スレッドを共有し、未使用が続けば自動終了する。1 スレッドなので同一 ImageView への適用順は投入順になる
+        private val DOWNLOAD_EXECUTOR: ExecutorService =
+            ThreadPoolExecutor(1, 1, 30, TimeUnit.SECONDS, LinkedBlockingQueue()).apply {
+                allowCoreThreadTimeOut(true)
+            }
+        private val MAIN_HANDLER = Handler(Looper.getMainLooper())
+    }
 
     private lateinit var container: RelativeLayout
     private lateinit var iconImageView: ImageView
@@ -97,20 +111,22 @@ class ADGNativeAdView : RelativeLayout {
         nativeAd.setClickEvent(context, container, null)
     }
 
-    private inner class DownloadImageAsync(private val imageView: ImageView) : AsyncTask<String, Void, Bitmap?>() {
-        override fun doInBackground(vararg params: String): Bitmap? {
+    private inner class DownloadImageAsync(private val imageView: ImageView) {
+        fun execute(imageUrl: String) {
+            DOWNLOAD_EXECUTOR.execute {
+                val bitmap = download(imageUrl)
+                MAIN_HANDLER.post { imageView.setImageBitmap(bitmap) }
+            }
+        }
+
+        private fun download(imageUrl: String): Bitmap? {
             return try {
-                val imageUrl = params[0]
                 BitmapFactory.decodeStream(URL(imageUrl).openStream())
             } catch (e: Exception) {
                 Log.e("Error", e.message.orEmpty())
                 e.printStackTrace()
                 null
             }
-        }
-
-        override fun onPostExecute(bitmap: Bitmap?) {
-            imageView.setImageBitmap(bitmap)
         }
     }
 }
