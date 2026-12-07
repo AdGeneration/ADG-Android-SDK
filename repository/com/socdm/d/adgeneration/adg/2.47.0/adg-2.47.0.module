@@ -1,0 +1,90 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.socdm.d.adgeneration",
+    "module": "adg",
+    "version": "2.47.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "adg-2.47.0.aar",
+          "url": "adg-2.47.0.aar",
+          "size": 2398055,
+          "sha512": "675f56cb1e452ff47a6e047f5f24138d23f2540d21e4240b7d9b1062b3bd5130cbdeaa041300f4d03f27056fbd4d7e65e61e315d13cddf5441db2f7e13f40dcb",
+          "sha256": "849caffad98cd2cd3f8b504fb358b3852925e45480b9771892cd7471c6dcf89f",
+          "sha1": "52e8e8ac36ebe12986aec92a80645b6269dba305",
+          "md5": "febe6fc4f492a647e333d1fec96ca848"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.7.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.7.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "adg-2.47.0.aar",
+          "url": "adg-2.47.0.aar",
+          "size": 2398055,
+          "sha512": "675f56cb1e452ff47a6e047f5f24138d23f2540d21e4240b7d9b1062b3bd5130cbdeaa041300f4d03f27056fbd4d7e65e61e315d13cddf5441db2f7e13f40dcb",
+          "sha256": "849caffad98cd2cd3f8b504fb358b3852925e45480b9771892cd7471c6dcf89f",
+          "sha1": "52e8e8ac36ebe12986aec92a80645b6269dba305",
+          "md5": "febe6fc4f492a647e333d1fec96ca848"
+        }
+      ]
+    }
+  ]
+}
