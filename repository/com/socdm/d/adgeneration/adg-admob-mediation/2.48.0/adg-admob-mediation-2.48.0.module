@@ -1,0 +1,74 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.socdm.d.adgeneration",
+    "module": "adg-admob-mediation",
+    "version": "2.48.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "adg-admob-mediation-2.48.0.aar",
+          "url": "adg-admob-mediation-2.48.0.aar",
+          "size": 19489,
+          "sha512": "60e9ce09dfbdf8b797262fd5566530bd764b3ed058da420cceaaa54e4372b9b21cb3d21112bee5e0b9042c80c0333047f7ce048aac69d3a3773b7c9c515b3e57",
+          "sha256": "2fb2fe9c7979ebca7fe23702a8ed9a73e23c5c5c269d970a75c45eae2ddca76c",
+          "sha1": "7e89171426588060c39571f948cd82453d91e395",
+          "md5": "ad7e9e558c52663c551dbfc3ccc6bd43"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.android.gms",
+          "module": "play-services-ads",
+          "version": {
+            "requires": "25.5.0"
+          }
+        },
+        {
+          "group": "com.socdm.d.adgeneration",
+          "module": "adg",
+          "version": {
+            "requires": "2.48.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "adg-admob-mediation-2.48.0.aar",
+          "url": "adg-admob-mediation-2.48.0.aar",
+          "size": 19489,
+          "sha512": "60e9ce09dfbdf8b797262fd5566530bd764b3ed058da420cceaaa54e4372b9b21cb3d21112bee5e0b9042c80c0333047f7ce048aac69d3a3773b7c9c515b3e57",
+          "sha256": "2fb2fe9c7979ebca7fe23702a8ed9a73e23c5c5c269d970a75c45eae2ddca76c",
+          "sha1": "7e89171426588060c39571f948cd82453d91e395",
+          "md5": "ad7e9e558c52663c551dbfc3ccc6bd43"
+        }
+      ]
+    }
+  ]
+}
