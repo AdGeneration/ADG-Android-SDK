@@ -3,8 +3,8 @@
   <groupId>com.socdm.d.adgeneration</groupId>
   <artifactId>adg-admob-adapter</artifactId>
   <versioning>
-    <latest>25.5.1</latest>
-    <release>25.5.1</release>
+    <latest>25.6.0</latest>
+    <release>25.6.0</release>
     <versions>
       <version>23.0.0</version>
       <version>23.2.0</version>
@@ -16,7 +16,8 @@
       <version>25.2.0</version>
       <version>25.4.0</version>
       <version>25.5.1</version>
+      <version>25.6.0</version>
     </versions>
-    <lastUpdated>20261015053013</lastUpdated>
+    <lastUpdated>20261218015841</lastUpdated>
   </versioning>
 </metadata>
