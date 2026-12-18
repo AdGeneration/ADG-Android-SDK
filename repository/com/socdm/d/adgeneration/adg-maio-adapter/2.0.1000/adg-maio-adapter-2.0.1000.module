@@ -1,0 +1,97 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.socdm.d.adgeneration",
+    "module": "adg-maio-adapter",
+    "version": "2.0.1000",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "adg-maio-adapter-2.0.1000.aar",
+          "url": "adg-maio-adapter-2.0.1000.aar",
+          "size": 30871,
+          "sha512": "6231bb4d8dfa5d129304041c8c1cc7040792f873f46790da5638b7ca1293bbcd31ea02ed4382b2c0425b08c39406b273948f584b08a665768ed43f0b156d4f41",
+          "sha256": "cdb37af2787564ed4a825aca370f5a6d80fface846ced0b36a81903551b6b7e6",
+          "sha1": "64cddd0a8e88e9a550f4e2a0fa28c80d57ee3d29",
+          "md5": "128f5b08ed6c74eab610775a666932b5"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.maio",
+          "module": "android-sdk-v2",
+          "version": {
+            "requires": "2.0.10"
+          },
+          "thirdPartyCompatibility": {
+            "artifactSelector": {
+              "name": "android-sdk-v2",
+              "type": "aar",
+              "extension": "aar"
+            }
+          }
+        },
+        {
+          "group": "com.google.android.gms",
+          "module": "play-services-ads-identifier",
+          "version": {
+            "requires": "18.0.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "adg-maio-adapter-2.0.1000.aar",
+          "url": "adg-maio-adapter-2.0.1000.aar",
+          "size": 30871,
+          "sha512": "6231bb4d8dfa5d129304041c8c1cc7040792f873f46790da5638b7ca1293bbcd31ea02ed4382b2c0425b08c39406b273948f584b08a665768ed43f0b156d4f41",
+          "sha256": "cdb37af2787564ed4a825aca370f5a6d80fface846ced0b36a81903551b6b7e6",
+          "sha1": "64cddd0a8e88e9a550f4e2a0fa28c80d57ee3d29",
+          "md5": "128f5b08ed6c74eab610775a666932b5"
+        }
+      ]
+    }
+  ]
+}
