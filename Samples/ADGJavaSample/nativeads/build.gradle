@@ -30,7 +30,8 @@ dependencies {
     implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
     implementation 'com.socdm.d.adgeneration:adg:2.48.0'
     implementation 'com.socdm.d.adgeneration:adg-admob-adapter:+'
-    implementation 'com.socdm.d.adgeneration:adg-maio-adapter:+'
+    // adg-maio-adapter は 1.1.0 より上の版がリワード専用。本サンプルはリワードを使わないため 1.1.0 に固定する
+    implementation 'com.socdm.d.adgeneration:adg-maio-adapter:1.1.0'
     implementation 'com.socdm.d.adgeneration:adg-pangle-adapter:+'
     implementation 'com.socdm.d.adgeneration:adg-unityads-adapter:+'
 }
